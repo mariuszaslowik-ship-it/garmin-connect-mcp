@@ -6,6 +6,8 @@ Let Claude, Gemini, ChatGPT or any other [MCP](https://modelcontextprotocol.io) 
 
 It exposes all 26 Personal API endpoints as read-only tools, and you can host it yourself for free on Vercel.
 
+This fork also includes a private, installable Polish training dashboard at **`/app`**. It reads live running activities directly from Garmin, supports date ranges and actual Garmin running subtypes, and keeps the API key on the server. Sign in with the same `MCP_OAUTH_CLIENT_SECRET` already configured for the private connector; the browser receives only a signed, HTTP-only session cookie.
+
 > Unofficial community project, not affiliated with or endorsed by Garmin.
 
 ## Set up on Vercel
@@ -35,6 +37,8 @@ openssl rand -base64 32
 `MCP_OAUTH_CLIENT_SECRET` and `MCP_AUTH_TOKEN` are each optional, but at least one must be set. Without `MCP_AUTH_TOKEN`, the sign-in page asks for the client secret instead.
 
 Your server is now at `https://<your-project>.vercel.app/mcp`. Vercel's free Hobby plan is enough. Recommended: under **Settings → Environment Variables**, recreate the two secrets as [Sensitive](https://vercel.com/docs/environment-variables/sensitive-environment-variables) (their values can't be read back afterwards), then redeploy. The deploy button can't do this for you.
+
+The private dashboard is at `https://<your-project>.vercel.app/app`. On iPhone, use Safari → Share → **Add to Home Screen**. On Mac, use Safari → File → **Add to Dock**. No extra environment variable is needed.
 
 **4. Add a custom connector** in your app with:
 

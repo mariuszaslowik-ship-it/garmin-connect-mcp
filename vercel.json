@@ -5,9 +5,15 @@
   "functions": {
     "api/mcp.ts": {
       "maxDuration": 60
+    },
+    "api/dashboard.ts": {
+      "maxDuration": 60
     }
   },
   "rewrites": [
+    { "source": "/app", "destination": "/api/dashboard?__route=/app" },
+    { "source": "/app/:path*", "destination": "/api/dashboard?__route=/app/:path*" },
+    { "source": "/api/dashboard/:path*", "destination": "/api/dashboard?__route=/api/dashboard/:path*" },
     { "source": "/mcp", "destination": "/api/mcp" },
     { "source": "/oauth/:action", "destination": "/api/mcp?__route=/oauth/:action" },
     {

@@ -116,7 +116,20 @@ describe('Vercel config', () => {
     ]) {
       expect(sources).toContain(source);
     }
-    for (const rewrite of config.rewrites) expect(rewrite.destination.startsWith('/api/mcp')).toBe(true);
+    for (const rewrite of config.rewrites.filter((r) => !r.source.startsWith('/app') && !r.source.startsWith('/api/dashboard'))) {
+      expect(rewrite.destination.startsWith('/api/mcp')).toBe(true);
+    }
+  });
+
+  it('routes the private dashboard and its data API to the dashboard function', async () => {
+    const config = JSON.parse(await readFile(join(resolve(SRC, '..'), 'vercel.json'), 'utf8')) as {
+      rewrites: { source: string; destination: string }[];
+      functions?: Record<string, { maxDuration?: number }>;
+    };
+    const dashboard = config.rewrites.filter((r) => r.source.startsWith('/app') || r.source.startsWith('/api/dashboard'));
+    expect(dashboard.map((r) => r.source)).toEqual(['/app', '/app/:path*', '/api/dashboard/:path*']);
+    for (const rewrite of dashboard) expect(rewrite.destination.startsWith('/api/dashboard')).toBe(true);
+    expect(config.functions?.['api/dashboard.ts']?.maxDuration).toBeGreaterThanOrEqual(60);
   });
 
   it('pins the framework preset to "Other" so Vercel serves api/ functions', async () => {
